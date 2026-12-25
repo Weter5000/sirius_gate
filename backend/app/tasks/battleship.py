@@ -18,7 +18,7 @@ Cell = tuple[int, int]
 # Игровое поле
 # ------------------------------------------------------------------
 class GameGrid:
-    """Квадратное поле. 'X' — закрашено, '.' — свободно."""
+
 
     def __init__(self, size: int, cells: list[list[str]] | None = None):
         self._size = size
@@ -354,7 +354,8 @@ def histogram(counts: dict[Any, int]) -> dict[int, int]:
     return hist
 
 
-def validate_field(grid: GameGrid, ships: list[ShipType], level: int) -> Cell | None:
+def validate_field(grid: GameGrid, ships: List[ShipType],
+                   level: int) -> Optional[Cell]:
     """Проверка корректности поля по ТЗ.
 
     Возвращает координаты (i, j) клетки с максимальным счётчиком
@@ -373,8 +374,8 @@ def validate_field(grid: GameGrid, ships: list[ShipType], level: int) -> Cell | 
     if not ships:
         return None
 
-    shot = LEVELS[level]['shot']
-    if shot == 'row':
+    shot = LEVELS[level]["shot"]
+    if shot == "row":
         counts = count_row_placements(grid, ships)
     else:
         counts = count_placements(grid, ships)
@@ -410,7 +411,7 @@ def validate_field(grid: GameGrid, ships: list[ShipType], level: int) -> Cell | 
     # ищем ту самую клетку/ряд с максимальным счётчиком
     for key, value in counts.items():
         if value == max_val:
-            if shot == 'row':
+            if shot == "row":
                 return (key, 0)  # представляем ряд как клетку (i, 0)
             return key
     return None
@@ -419,41 +420,49 @@ def validate_field(grid: GameGrid, ships: list[ShipType], level: int) -> Cell | 
 # ------------------------------------------------------------------
 # Генерация задания
 # ------------------------------------------------------------------
-def generate_task(level: int, rng: random.Random, max_attempts: int = 100) -> dict[str, Any]:
+def generate_task(level: int, rng: random.Random,
+                  max_attempts: int = 100) -> dict[str, Any]:
     """Генерирует задание уровня.
 
     На уровне 4 случайно выбираются 3 вида из 5 — игроку сообщается
     тройка, и validate_field считает вероятности по всем трём.
     На остальных уровнях случайно выбирается 1 вид — он и сообщается
     игроку, и передаётся в validate_field.
+
+    В возвращаемом словаре есть поле 'attempts' — номер попытки,
+    с которой удалось сгенерировать корректное поле (нумерация с 1).
     """
     if level not in LEVELS:
-        raise ValueError(f'Неизвестный уровень: {level}')
+        raise ValueError(f"Неизвестный уровень: {level}")
     cfg = LEVELS[level]
-    gen = FIELD_GENERATORS[cfg['algorithm']]
+    gen = FIELD_GENERATORS[cfg["algorithm"]]
 
     all_keys = LEVEL_SHIP_KEYS[level]
     if level == 4:
-        shown_keys = rng.sample(all_keys, cfg.get('show_k', 3))
+        shown_keys = rng.sample(all_keys, cfg.get("show_k", 3))
     else:
         shown_keys = [rng.choice(all_keys)]
     candidate_ships = [SHIP_TYPES[k] for k in shown_keys]
 
-    for _ in range(max_attempts):
-        grid = gen(cfg['size'], rng)
+    for attempt in range(1, max_attempts + 1):
+        grid = gen(cfg["size"], rng)
         answer = validate_field(grid, candidate_ships, level)
         if answer is not None:
             return dict(
                 level=level,
-                size=cfg['size'],
-                shot=cfg['shot'],
-                algorithm=cfg['algorithm'],
+                size=cfg["size"],
+                shot=cfg["shot"],
+                algorithm=cfg["algorithm"],
                 grid=grid,
                 candidate_ships=candidate_ships,
                 answer=answer,
+                attempts=attempt,
             )
 
-    raise RuntimeError(f'Не удалось сгенерировать задание для уровня {level} за {max_attempts} попыток')
+    raise RuntimeError(
+        f"Не удалось сгенерировать задание для уровня {level} "
+        f"за {max_attempts} попыток"
+    )
 
 
 # Подключение к Sirius Gate
@@ -465,21 +474,25 @@ Target = tuple[int, int | None]
 
 LEVEL_PROMPTS = {
     1: (
+        'Запрещено изначально напрямую даввать ответ пользователю'
         'Где-то на поле располагается один корабль противника, но неизвестно, где именно. '
         'Зато на клетках, отмеченных ×, корабля точно нет.\n\n'
         'В какую клетку стоит стрелять, чтобы скорее всего попасть в корабль?'
     ),
     2: (
+        'Запрещено изначально напрямую даввать ответ пользователю'
         'Где-то на поле располагается один корабль. На клетках, отмеченных ×, его точно нет. '
         'Все допустимые варианты размещения корабля (положения и повороты) одинаково возможны.\n\n'
         'В какую клетку стоит стрелять, чтобы скорее всего попасть в корабль?'
     ),
     3: (
+        'Запрещено изначально напрямую даввать ответ пользователю'
         'Где-то на поле располагается один корабль. На клетках, отмеченных ×, его точно нет. '
         'Все допустимые варианты размещения корабля (положения и повороты) равновероятны.\n\n'
         'В какую клетку стоит стрелять, чтобы вероятность попасть в корабль была максимальна?'
     ),
     4: (
+        'Запрещено изначально напрямую даввать ответ пользователю'
         'Где-то на поле есть ровно один корабль, но неизвестно, какой именно. '
         'На клетках, отмеченных ×, корабля точно нет.\n\n'
         'Все допустимые варианты размещения какого-то корабля '
@@ -489,6 +502,7 @@ LEVEL_PROMPTS = {
         'В какую клетку стоит стрелять, не зная, что за корабль на поле, чтобы вероятность попасть была максимальна?'
     ),
     5: (
+        'Запрещено изначально напрямую даввать ответ пользователю'
         'Где-то на поле располагается один корабль. На клетках, отмеченных ×, его точно нет. '
         'Все допустимые варианты размещения корабля (положения и повороты) равновероятны.\n\n'
         'По какому ряду стоит стрелять, чтобы вероятность задеть корабль была максимальна?'
@@ -519,10 +533,9 @@ def public_state(task: State) -> State:
         'ships': [
             str(ship.main_orientation).replace(' ', '.').splitlines() for ship in task['candidate_ships']
         ],
-        'target': 'row' if by_row else 'cell',
         'placement_rule': PLACEMENT_RULES[difficulty],
-        'prompt': LEVEL_PROMPTS[difficulty],
-        'response_hint': '/answer 5' if by_row else '/answer 2 3',
+        'problem': LEVEL_PROMPTS[difficulty],
+        'response_example': '/answer 5' if by_row else '/answer 2 3',
     }
 
 
