@@ -35,7 +35,7 @@ Linux и macOS. В Windows их можно выполнить в WSL.
 доступ к нему.
 
 ```bash
-git clone https://github.com/Ephy01/sirius_gate.git
+git clone https://github.com/Weter5000/sirius_gate
 cd sirius_gate
 ```
 
