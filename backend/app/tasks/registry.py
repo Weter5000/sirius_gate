@@ -13,7 +13,6 @@ from typing import NamedTuple
 from app.task_support.family import State, TaskFamily, Transition
 
 from . import (
-    battleship,
     chess_coverage,
     classic_math,
     dice_chess,
@@ -40,7 +39,6 @@ FAMILY_MODULES = (
     hidden_wiring,
     machine_reach,
     fold_punch,
-    battleship,
     chess_coverage,
     geo_transform,
     geo_probability,

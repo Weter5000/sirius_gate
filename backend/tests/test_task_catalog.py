@@ -36,15 +36,14 @@ def test_catalog_describes_builtin_families_for_the_builder(tmp_path):
         'hidden_wiring',
         'machine_reach',
         'fold_punch',
-        'battleship',
         'chess_coverage',
         'geo_transform',
         'geo_probability',
     ]
-    assert len(items) == 13
+    assert len(items) == 12
     assert all(not {'source', 'module', 'author'} & item.keys() for item in items.values())
     assert all(item['title'] != item['key'] and item['description'] for item in items.values())
-    assert sum(item['default_weight'] for item in items.values() if item['listed']) == 106
+    assert sum(item['default_weight'] for item in items.values() if item['listed']) == 96
     assert {key for key, item in items.items() if not item['listed']} == {'dice_chess', 'classic_math'}
     assert items['classic_math']['scripted_only'] is True
     assert [variant['title'] for variant in items['classic_math']['variants']] == [
@@ -54,7 +53,6 @@ def test_catalog_describes_builtin_families_for_the_builder(tmp_path):
     assert items['machine_reach']['interactive'] is True
     assert items['geo_probability']['interactive'] is False
     assert (items['geo_zendo']['min_difficulty'], items['geo_zendo']['max_difficulty']) == (1, 5)
-    assert (items['battleship']['min_difficulty'], items['battleship']['max_difficulty']) == (1, 5)
 
 
 def test_external_module_reload_route_is_absent(tmp_path):
