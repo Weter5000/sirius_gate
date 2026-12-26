@@ -140,32 +140,6 @@ npm run dev -- --strictPort
 
 | Часть | Где смотреть |
 | --- | --- |
-| Редактор и инструменты | `src/tasks/geometryConstruction.tsx` |
-| Оформление редактора | `src/tasks/geometryConstruction.css` |
-| Клиентские вычисления | `src/tasks/geometryConstructionMath.ts` |
-| Формат действий редактора | `src/tasks/geometryAction.ts` |
-| Геометрия и серверная проверка | `backend/app/tasks/geometry_construction/` |
-| Подбор исходных данных и требований | `backend/app/tasks/geometry_construction/generator.py` |
-| Составные конфигурации | `multi_figure.py`, `networks.py`, `polygons.py` в том же каталоге |
-| Инструкции и обработка запросов ИИ | `backend/app/ai/` |
-| Журнал событий | `backend/app/events.py`, `backend/app/telemetry.py` |
-| Проверки геометрии | `backend/tests/test_geometry_construction.py` |
-
-Подробности инструментов, формата действий и проверки описаны
-в [документации геометрии](docs/GEOMETRY_CONSTRUCTION.md).
-
-## Проверки
-
-Из корня проекта выполните проверки интерфейса.
-
-```bash
-npm run check
-npm run build
-```
-
-Проверки сервера запускаются из папки `backend`.
-
-```bash
-cd backend
-.venv/bin/python -m pytest
-```
+| Код плагина | `backend/app/tasks/dynamic_geometry.py` |
+| Код тестирования | `backend/app/tasks/sirius_gate_plugin_bundle_test_dynamic_geometry.py` |
+| Протокол ручного тестирования | `src/tasks/docs/Протокол ручного тестирования — Интерактивная геометрия.pdf` |
