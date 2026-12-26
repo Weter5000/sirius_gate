@@ -1,0 +1,273 @@
+/* GeoGebra Classic style for Dynamic Geometry in SiriusGate
+ * Zero nested scrollbars + Fullscreen mode
+ */
+
+.ggb-root {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #212121;
+}
+
+.ggb-root.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.ggb-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+  flex: none;
+}
+
+.ggb-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #d5d5d5;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.ggb-top-btn:hover:not(:disabled) {
+  background: #f0f0f0;
+  border-color: #bdbdbd;
+}
+
+.ggb-top-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.ggb-top-btn.is-active {
+  background: #ece9fc;
+  border-color: #6557d2;
+  color: #4b3db8;
+}
+
+.ggb-top-btn.is-primary {
+  background: #1565c0;
+  border-color: #1565c0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ggb-top-btn.is-primary:hover:not(:disabled) {
+  background: #0d47a1;
+  border-color: #0d47a1;
+}
+
+.ggb-top-sep {
+  width: 1px;
+  height: 20px;
+  background: #e0e0e0;
+  margin: 0 2px;
+}
+
+.ggb-top-spacer {
+  flex: 1 1 auto;
+}
+
+/* Workspace without inner scrollbars — expands naturally to full content */
+.ggb-workspace {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr);
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .ggb-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar: NO max-height, NO inner scrollbar in normal mode */
+.ggb-sidebar {
+  background: #f8f9fa;
+  border-right: 1px solid #e0e0e0;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ggb-root.is-fullscreen .ggb-sidebar {
+  overflow-y: auto;
+}
+
+.ggb-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ggb-group-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #757575;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 4px 1px;
+}
+
+.ggb-group-title.is-helper {
+  color: #c62828;
+}
+
+.ggb-tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 3.5px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #212121;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.ggb-tool-btn:hover:not(:disabled) {
+  background: #eeeeee;
+}
+
+.ggb-tool-btn.is-active {
+  background: #e8e6fa;
+  border-color: #6557d2;
+  color: #3f31a8;
+  font-weight: 500;
+}
+
+.ggb-tool-btn.is-helper.is-active {
+  background: #ffebee;
+  border-color: #d32f2f;
+  color: #b71c1c;
+}
+
+.ggb-tool-btn.is-danger.is-active {
+  background: #ffebee;
+  border-color: #d32f2f;
+  color: #b71c1c;
+}
+
+.ggb-tool-btn.is-reveal.is-active {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
+
+.ggb-tool-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.ggb-tool-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ggb-tool-label {
+  flex: 1 1 auto;
+  line-height: 1.15;
+}
+
+.ggb-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px 6px 2px 32px;
+}
+
+.ggb-color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.ggb-color-dot:hover {
+  transform: scale(1.12);
+}
+
+.ggb-color-dot.is-active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #6557d2;
+}
+
+/* Canvas fills full height of workspace automatically */
+.ggb-canvas-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  min-width: 0;
+  min-height: 600px;
+}
+
+.ggb-root.is-fullscreen .ggb-canvas-wrap {
+  min-height: 0;
+  height: 100%;
+}
+
+.ggb-svg {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  background: #ffffff;
+}
+
+.ggb-svg.cursor-default {
+  cursor: default;
+}
+
+.ggb-svg.cursor-grab {
+  cursor: grab;
+}
+
+.ggb-svg.cursor-grabbing {
+  cursor: grabbing;
+}
+
+.ggb-svg.cursor-pointer {
+  cursor: pointer;
+}

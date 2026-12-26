@@ -1,0 +1,154 @@
+.battleship {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.battleship__layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+@container (min-width: 500px) {
+  .battleship__layout {
+    grid-template-columns: minmax(0, 3fr) minmax(165px, 2fr);
+  }
+}
+
+.battleship h3 {
+  margin: 0 0 6px;
+  color: #424849;
+  font-size: 13px;
+}
+
+.battleship__board {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 2px;
+  text-align: center;
+}
+
+.battleship__board th,
+.battleship__board td {
+  padding: 0;
+}
+
+.battleship__board th {
+  color: #455f67;
+  font: 700 11px var(--mono, monospace);
+}
+
+.battleship__board tr > :first-child {
+  width: 20px;
+}
+
+.battleship__tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #cbdcde;
+  border-radius: 2px;
+  background: #edf6f6;
+  color: #4f666b;
+  line-height: 1;
+}
+
+.battleship__tile[data-blocked="true"] {
+  background: #d7dfe0;
+}
+
+.battleship__row-number {
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.battleship__row--active,
+.battleship__row-number:enabled,
+button.battleship__tile:enabled {
+  cursor: pointer;
+}
+
+.battleship__row--active:is(:hover, :focus-within) :is(.battleship__tile, .battleship__row-number),
+button.battleship__tile:enabled:hover {
+  border-color: #318b98;
+  background: #cde9eb;
+}
+
+.battleship__board tr[data-selected="true"] :is(.battleship__tile, .battleship__row-number),
+.battleship__tile[aria-pressed="true"] {
+  border-color: #006b80;
+  background: #006b80;
+  color: #fff;
+}
+
+.battleship__ships {
+  display: grid;
+  gap: 4px;
+}
+
+.battleship__ships[data-multiple="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.battleship__ship {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 84px;
+  margin: 0;
+  padding: 5px 2px;
+  border: 1px solid #d5e0e1;
+  background: #f5faf9;
+  color: #424849;
+  font-size: 11px;
+}
+
+.battleship__ship figcaption:empty {
+  display: none;
+}
+
+.battleship__shape {
+  display: grid;
+  gap: 1px;
+}
+
+.battleship__shape span {
+  width: 13px;
+  height: 13px;
+}
+
+.battleship__shape span[data-ship="true"] {
+  border-radius: 2px;
+  background: #276976;
+}
+
+.battleship__note {
+  margin: 5px 0 0;
+  color: #536368;
+  font-size: 12px;
+}
+
+.battleship__submit {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid #006b80;
+  background: #e6f4f6;
+  color: #006b80;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.battleship__submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
