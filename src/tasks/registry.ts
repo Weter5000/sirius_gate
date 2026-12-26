@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { readString, requiredString, type UnknownRecord } from "../api/parsing";
+import { battleship } from "./battleship";
 import { chessCoverage } from "./chessCoverage";
 import { classicMath } from "./classicMath";
 import { diceChessInventory, diceChessPosition } from "./diceChess";
+import { dynamicGeometry } from "./dynamicGeometry";
 import { foldPunch } from "./foldPunch";
 import { geometryAtlas } from "./geometryAtlas";
 import { gridZendo } from "./gridZendo";
@@ -18,9 +20,11 @@ import { pointZendo } from "./pointZendo";
 import { tokenZendo } from "./tokenZendo";
 
 export const TASK_KINDS = {
+  battleship,
   chess_coverage: chessCoverage,
   dice_chess_board_inventory_probability: diceChessInventory,
   dice_chess_position_probability: diceChessPosition,
+  dynamic_geometry: dynamicGeometry,
   geometry_atlas: geometryAtlas,
   hidden_wiring: hiddenWiring,
   fold_punch: foldPunch,
